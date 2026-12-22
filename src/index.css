@@ -1,0 +1,149 @@
+/* Fonts are self-hosted from npm: no request to Google, which keeps the page
+   clear of the GDPR issue that external font hosts raise in the EU. Fraunces
+   comes with all its axes because the display style uses SOFT and WONK. */
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/plus-jakarta-sans/index.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens. Light theme only. Petrol structures, saffron acts, olive is
+   the vegetal accent. The full palette lives in docs/design_system.md. */
+:root {
+  --ground: #f1f5f4;
+  --ground-2: #e3edec;
+  --ink: #12262b;
+  --petrol: #14606b;
+  --petrol-deep: #0d3a42;
+  --mist: #dcebe8;
+  --olive: #4f6a28;
+  --amber: #b4600c;
+  --saffron: #f0a81e;
+  --shadow-lift: 0 18px 40px -24px rgba(13, 58, 66, 0.4), 0 2px 6px -2px rgba(13, 58, 66, 0.1);
+  --shadow-deep: 0 40px 80px -48px rgba(13, 58, 66, 0.5), 0 8px 20px -12px rgba(13, 58, 66, 0.14);
+  --glow: 0 14px 30px -14px rgba(240, 168, 30, 0.7);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scrollbar-color: var(--olive) var(--ground-2);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Browser surfaces: the parts we did not draw still carry the design. */
+  ::selection {
+    background: var(--mist);
+    color: var(--petrol-deep);
+  }
+  input,
+  textarea {
+    caret-color: var(--amber);
+  }
+  *::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--ground-2);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--olive);
+    border-radius: 99px;
+    border: 3px solid var(--ground-2);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--amber);
+  }
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
+    text-wrap: balance;
+    margin: 0;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .u-display {
+    font-family: "Fraunces Variable", Georgia, serif;
+    font-variation-settings: "SOFT" 40, "WONK" 1;
+  }
+  .u-script {
+    font-family: "Fraunces Variable", Georgia, serif;
+    font-style: italic;
+    font-variation-settings: "SOFT" 80, "WONK" 1;
+  }
+  .u-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Hero line masks, driven by the load timeline. */
+  .mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  /* Accordion: a grid-rows transition, no height math. */
+  .acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 420ms var(--ease-out);
+  }
+  .acc-body.is-open {
+    grid-template-rows: 1fr;
+  }
+  .acc-body > div {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .acc-body {
+      transition: none;
+    }
+  }
+
+  .link-quiet {
+    color: var(--petrol);
+    text-decoration-color: rgba(20, 96, 107, 0.3);
+    transition: color 200ms var(--ease-out);
+  }
+  .link-quiet:hover {
+    color: var(--amber);
+    text-decoration-color: var(--amber);
+  }
+}

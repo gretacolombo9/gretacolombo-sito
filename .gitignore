@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Local-only tool state
+.claude/settings.local.json
+.impeccable/hook.cache.json
