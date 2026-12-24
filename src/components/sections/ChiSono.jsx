@@ -9,12 +9,7 @@ export function ChiSono() {
       <div className="mx-auto max-w-[64rem] px-4 sm:px-6 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center py-14 md:py-20 lg:py-24">
           <div className="lg:col-span-5 order-2 lg:order-1">
-            <div data-about-photo className="relative max-w-[330px] mx-auto lg:mx-0">
-              <div
-                className="absolute -bottom-5 -left-5 w-2/3 h-2/3 -z-10 rounded-[2rem]"
-                style={{ background: "linear-gradient(140deg, #F0A81E 0%, #4FA3A8 100%)", opacity: 0.8 }}
-                aria-hidden="true"
-              />
+            <div data-about-photo className="max-w-[330px] mx-auto lg:mx-0">
               <Portrait
                 src={PHOTOS.about}
                 alt="Ritratto della dott.ssa Greta Colombo"

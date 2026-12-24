@@ -1,3 +1,4 @@
+
 # Project Context
 
 This is a professional website for a recently graduated italian nutritionist
@@ -56,16 +57,23 @@ sized placeholder.
 
 # Publishing
 
-- The live site is https://gretacolombo.it. Netlify rebuilds it on every push to
-  `main` of the private GitHub repo (build `npm run build`, publish `dist`).
+- The live site is https://gretacolombo.it, served by Cloudflare Workers (static
+  assets, `wrangler.jsonc`). Cloudflare rebuilds it on every push to `main` of
+  the GitHub repo (build `npm run build`, publish `dist`). The repo is currently
+  public.
+- The domain is registered at Aruba; its DNS is managed in Greta's Cloudflare
+  account. Mail stays on Aruba: do not touch the `MX` or `mx` records.
+- `www` redirects to the root domain (Cloudflare Redirect Rule).
 - The contact form posts to Web3Forms (`FORM` in `brand.js`, `Contatti.jsx`).
-  The access key decides the receiving inbox. It is the `VITE_FORM_KEY`
-  environment variable in Netlify (and in `.env.local` for local tests). Never
-  write the key in a tracked file. Without a key the form tells the visitor to
-  write by email.
-- Netlify free plan: 300 credits a month, 15 per published deploy, so about 20
-  publications a month. Past the limit the site pauses until the next cycle.
-  Collect changes and publish them together.
+  The access key decides the receiving inbox. It is the `VITE_FORM_KEY` build
+  variable of the Cloudflare Worker (Settings > Build), and in `.env.local` for
+  local tests. Never write the key in a tracked file. Without a key the form
+  tells the visitor to write by email.
+- Cloudflare free plan: 3,000 build minutes a month, one build at a time.
+- Netlify, the previous host, stays on until the DNS change has reached every
+  visitor (not before 2026-12-27). While it is on it also rebuilds on every
+  push, at 15 of its 300 monthly credits. After it is stopped, remove
+  `netlify.toml` and this bullet.
 - Placeholders still to replace: albo number and P. IVA (`brand.js`) and the
   three reviews (`Recensioni.jsx`). Never invent reviews, titles or numbers.
 - Media are web-sized: photos at most about 1100 px. Resize new files first.
