@@ -1,0 +1,10 @@
+// Cloudflare reads this file to publish the site: static files from dist/.
+// "name" must match the Worker name in the Cloudflare dashboard.
+// VITE_FORM_KEY is not here on purpose: set it in the dashboard build variables.
+{
+  "name": "gretacolombo-sito",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist"
+  }
+}
